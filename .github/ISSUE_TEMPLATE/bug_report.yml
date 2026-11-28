@@ -1,5 +1,6 @@
 name: Bug report
 description: Report a bug
+type: "Bug"
 title: "[BUG] "
 labels:
   - bug
@@ -10,9 +11,9 @@ body:
     attributes:
       value: |
         **First, make sure to:**
-        - Check that you're using the latest version of ShimeLinux
-        - Look through all existing issues (including closed ones) to see if this has already been reported
-        - Read the README
+        - Check that you're using the latest version of ShimeLinux.
+        - Look through all [existing issues](https://github.com/BujjuIsABee/shimelinux/issues?q=is%3Aissue) (including closed ones) to see if this has already been reported.
+        - Read the [README](https://github.com/BujjuIsABee/shimelinux/blob/main/README.md).
         
         If you just need to ask a question about using the program, open a [discussion](https://github.com/BujjuIsABee/shimelinux/discussions/new?category=questions) instead.
   - type: textarea

@@ -1,5 +1,6 @@
 name: Feature request
 description: Suggest a feature
+type: "Feature"
 title: "[FEATURE] "
 labels:
   - feature
@@ -8,10 +9,7 @@ assignees:
 body:
   - type: markdown
     attributes:
-      value: |
-        If the feature you are going to request is not present in the latest version of Shimeji-ee, please send your request to [Kilkakon](https://kilkakon.com).
-        
-        If you just need to ask a question about using the program, open a [discussion](https://github.com/BujjuIsABee/shimelinux/discussions/new?category=questions) instead.
+      value: If you just need to ask a question about using the program, open a [discussion](https://github.com/BujjuIsABee/shimelinux/discussions/new?category=questions) instead.
   - type: textarea
     id: problem
     attributes:
