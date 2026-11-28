@@ -4,13 +4,14 @@
 
 # ShimeLinux
 
-A port of Shimeji-ee desktop pet for Linux and BSD. Any Shimeji made for the latest version of Shimeji-ee should work. See the supported operating systems, desktop environments, and tiling window managers [here](https://github.com/BujjuIsABee/shimelinux#compatibility).
+A port of Shimeji-ee desktop pet for Linux and BSD. It is compatible with any Shimeji image set made for the latest version of Shimeji-ee. See the supported operating systems, desktop environments, and tiling window managers [here](https://github.com/BujjuIsABee/shimelinux#compatibility).
 
-[![Release](https://img.shields.io/github/v/release/BujjuIsABee/shimelinux?style=for-the-badge&logo=github&color=b7bdf8&labelColor=363a4f)](https://github.com/BujjuIsABee/shimelinux/releases)
-[![Issues](https://img.shields.io/github/issues/BujjuIsABee/shimelinux?style=for-the-badge&logo=github&color=f5c2e7&labelColor=363a4f)](https://github.com/BujjuIsABee/shimelinux/issues)
-[![License](https://img.shields.io/github/license/BujjuIsABee/shimelinux?style=for-the-badge&color=a6da95&labelColor=363a4f)](https://github.com/BujjuIsABee/shimelinux/blob/master/LICENSE)
+[![Release](https://img.shields.io/github/v/release/BujjuIsABee/shimelinux?logo=github)](https://github.com/BujjuIsABee/shimelinux/releases)
+[![Issues](https://img.shields.io/github/issues/BujjuIsABee/shimelinux?logo=github)](https://github.com/BujjuIsABee/shimelinux/issues)
+[![License](https://img.shields.io/github/license/BujjuIsABee/shimelinux?color=orange)](https://github.com/BujjuIsABee/shimelinux/blob/master/LICENSE)
 
 ![Screenshot](img/screenshot.png)
+*Interactive windows are only supported on KDE Plasma.*
 
 </div>
 
@@ -18,11 +19,11 @@ A port of Shimeji-ee desktop pet for Linux and BSD. Any Shimeji made for the lat
 
 ### Debian-based distributions
 
-If you are using **Debian** or a Debian-based distribution, you can download the `.deb` file [here](https://github.com/BujjuIsABee/shimelinux/releases).
+If you are using **Debian** or a Debian-based distribution, such as **Ubuntu** or **Linux Mint**, you can download the `.deb` file [here](https://github.com/BujjuIsABee/shimelinux/releases).
 
 ### RPM-based distributions
 
-If you are using an RPM-based distribution, such as **Fedora**, you can download the `.rpm` file [here](https://github.com/BujjuIsABee/shimelinux/releases).
+If you are using an RPM-based distribution, such as **Fedora**, you can download the `.rpm` file [here](https://github.com/BujjuIsABee/shimelinux/releases). This will not work on distros that use rpm-ostree, such as **Bazzite**; install the [Flatpak](https://github.com/BujjuIsABee/shimelinux#other) instead.
 
 ### Arch-based distributions
 
@@ -84,7 +85,10 @@ If none of these options work for you, you can install ShimeLinux from Flathub:
 
 [<img width=150 src="https://flathub.org/api/badge" />](https://flathub.org/en/apps/io.github.bujjuisabee.shimelinux)
 
-If you are using an operating system that cannot run Flatpak apps, you can download the `.jar` file [here](https://github.com/BujjuIsABee/shimelinux/releases) and run it with Java. You may also need to install libappindicator or libayatana-appindicator for the system tray icon to work.
+> [!IMPORTANT]
+> The Flatpak version of ShimeLinux does not work properly on some Wayland compositors. If you notice any issues, try using another installation method.
+
+You can also download the `.jar` file [here](https://github.com/BujjuIsABee/shimelinux/releases) and run it with Java. You may need to install libappindicator or libayatana-appindicator for the system tray icon to work.
 
 ## Building
 
@@ -120,18 +124,19 @@ The `.jar` file will be in `build/libs`.
 
 ShimeLinux has been tested on the following operating systems and desktop environments:
 
-| Operating system | Desktop environment(s)                                                                                                                                                   | Install                                                                         |
-|------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| Arch Linux       | • awesome <br/> • Cinnamon <br/> • dwm <br/> • GNOME <br/> • Hyprland <br/> • i3 <br/> • KDE Plasma <br/> • Mango <br/> • niri <br/> • River <br/> • sway <br/> • xmonad | [![AUR]](https://github.com/BujjuIsABee/shimelinux#arch-based-distributions)    |
-| Debian           | • Budgie <br/> • KDE Plasma <br/> • LXQt <br/> • MATE                                                                                                                    | [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions) |                                                                             |
-| Fedora Linux     | • KDE Plasma                                                                                                                                                             | [![.rpm]](https://github.com/BujjuIsABee/shimelinux#rpm-based-distributions)    |
-| FreeBSD          | • KDE Plasma <br/> • Xfce                                                                                                                                                | [![.jar]](https://github.com/BujjuIsABee/shimelinux#other)                      |
-| Gentoo Linux     | • KDE Plasma                                                                                                                                                             | [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)                   |
-| Linux Mint       | • Cinnamon                                                                                                                                                               | [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions) |
-| NixOS            | • KDE Plasma <br/> • niri                                                                                                                                                | [![NUR]](https://github.com/BujjuIsABee/shimelinux#nix-and-nixos)               |
-| Pop!_OS          | • COSMIC                                                                                                                                                                 | [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions) |
-| Ubuntu           | • GNOME                                                                                                                                                                  | [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions) |
-| Void Linux       | • Xfce                                                                                                                                                                   | [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)                   |
+| Operating system| Desktop environment(s)| Install|
+|------------------|-------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| Arch Linux| • Cinnamon <br/> • GNOME <br/> • Hyprland <br/> • i3 <br/> • KDE Plasma <br/> • Mango <br/> • niri <br/> • River <br/> • sway <br/>| [![AUR]](https://github.com/BujjuIsABee/shimelinux#arch-based-distributions)    |
+| Bazzite| • KDE Plasma| [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)|
+| Debian| • Budgie <br/> • KDE Plasma <br/> • LXQt <br/> • MATE| [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions)|
+| Fedora Linux| • KDE Plasma| [![.rpm]](https://github.com/BujjuIsABee/shimelinux#rpm-based-distributions)|
+| FreeBSD| • KDE Plasma <br/> • Xfce| [![.jar]](https://github.com/BujjuIsABee/shimelinux#other)|
+| Gentoo Linux| • KDE Plasma| [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)|
+| Linux Mint| • Cinnamon| [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions)|
+| NixOS| • KDE Plasma <br/> • niri| [![NUR]](https://github.com/BujjuIsABee/shimelinux#nix-and-nixos)|
+| Pop!_OS| • COSMIC| [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions)|
+| Ubuntu| • GNOME| [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions)|
+| Void Linux| • Xfce| [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)|
 
 [AUR]: https://img.shields.io/badge/AUR-rgba(0,0,0,0)?style=flat-square&logo=archlinux
 [.deb]: https://img.shields.io/badge/.deb-rgba(0,0,0,0)?style=flat-square&logo=debian&logoColor=red
