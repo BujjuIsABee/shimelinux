@@ -8,12 +8,12 @@ body:
   - type: markdown
     attributes:
       value: |
-        **First, make sure to:**
-        - Check that you're using the latest version of ShimeLinux.
-        - Look through all [existing issues](https://github.com/BujjuIsABee/shimelinux/issues?q=is%3Aissue) (including closed ones) to see if this has already been reported.
+        **Before reporting:**
+        - Make sure you're using the latest version of ShimeLinux.
+        - Search [existing issues](https://github.com/BujjuIsABee/shimelinux/issues?q=is%3Aissue) (including closed ones) to see if this has already been reported.
         - Read the [README](https://github.com/BujjuIsABee/shimelinux/blob/main/README.md).
         
-        If you just need to ask a question about using the program, open a [discussion](https://github.com/BujjuIsABee/shimelinux/discussions/new?category=questions) instead.
+        To ask a question, open a [discussion](https://github.com/BujjuIsABee/shimelinux/discussions/new?category=questions) instead.
   - type: textarea
     id: description
     attributes:
@@ -58,9 +58,9 @@ body:
         - GitHub (.deb file)
         - GitHub (.rpm file)
         - GitHub (.jar file)
-        - GitHub (built from source)
         - Arch User Repository
         - Nix User Repository
+        - Built from source
     validations:
       required: true
   - type: textarea

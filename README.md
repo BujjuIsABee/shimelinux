@@ -4,14 +4,13 @@
 
 # ShimeLinux
 
-A port of Shimeji-ee desktop pet for Linux and BSD. It is compatible with any Shimeji image set made for the latest version of Shimeji-ee. See the supported operating systems, desktop environments, and tiling window managers [here](https://github.com/BujjuIsABee/shimelinux#compatibility).
+A port of Shimeji-ee desktop pet for Linux and BSD. It is compatible with any Shimeji image set made for the latest version of Shimeji-ee and supports interactive windows on KDE Plasma. See the supported operating systems, desktop environments, and tiling window managers [here](https://github.com/BujjuIsABee/shimelinux#compatibility).
 
 [![Release](https://img.shields.io/github/v/release/BujjuIsABee/shimelinux?logo=github)](https://github.com/BujjuIsABee/shimelinux/releases)
 [![Issues](https://img.shields.io/github/issues/BujjuIsABee/shimelinux?logo=github)](https://github.com/BujjuIsABee/shimelinux/issues)
 [![License](https://img.shields.io/github/license/BujjuIsABee/shimelinux?color=orange)](https://github.com/BujjuIsABee/shimelinux/blob/master/LICENSE)
 
 ![Screenshot](img/screenshot.png)
-*Interactive windows are only supported on KDE Plasma.*
 
 </div>
 
@@ -19,11 +18,11 @@ A port of Shimeji-ee desktop pet for Linux and BSD. It is compatible with any Sh
 
 ### Debian-based distributions
 
-If you are using **Debian** or a Debian-based distribution, such as **Ubuntu** or **Linux Mint**, you can download the `.deb` file [here](https://github.com/BujjuIsABee/shimelinux/releases).
+If you are using **Debian** or a distribution based on Debian or **Ubuntu**, such as **Linux Mint**, you can download the `.deb` file [here](https://github.com/BujjuIsABee/shimelinux/releases).
 
 ### RPM-based distributions
 
-If you are using an RPM-based distribution, such as **Fedora**, you can download the `.rpm` file [here](https://github.com/BujjuIsABee/shimelinux/releases). This will not work on distros that use rpm-ostree, such as **Bazzite**; install the [Flatpak](https://github.com/BujjuIsABee/shimelinux#other) instead.
+If you are using an RPM-based distribution, such as **Fedora**, you can download the `.rpm` file [here](https://github.com/BujjuIsABee/shimelinux/releases). This will not work on distributions that use rpm-ostree, such as **Bazzite**; see other installation options [here](https://github.com/BujjuIsABee/shimelinux#other).
 
 ### Arch-based distributions
 
@@ -86,7 +85,7 @@ If none of these options work for you, you can install ShimeLinux from Flathub:
 [<img width=150 src="https://flathub.org/api/badge" />](https://flathub.org/en/apps/io.github.bujjuisabee.shimelinux)
 
 > [!IMPORTANT]
-> The Flatpak version of ShimeLinux does not work properly on some Wayland compositors. If you notice any issues, try using another installation method.
+> The Flatpak version of ShimeLinux may not work properly on some tiling Wayland compositors. If you notice any issues, try another installation method.
 
 You can also download the `.jar` file [here](https://github.com/BujjuIsABee/shimelinux/releases) and run it with Java. You may need to install libappindicator or libayatana-appindicator for the system tray icon to work.
 
