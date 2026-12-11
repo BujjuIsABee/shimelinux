@@ -4,7 +4,7 @@
 
 # ShimeLinux
 
-A port of Shimeji-ee desktop pet for Linux and BSD. It is compatible with any Shimeji image set made for the latest version of Shimeji-ee and supports interactive windows on KDE Plasma. See the supported operating systems, desktop environments, and tiling window managers [here](https://github.com/BujjuIsABee/shimelinux#compatibility).
+A port of Shimeji-ee desktop pet for Linux and BSD. It is compatible with any Shimeji image set made for the latest version of Shimeji-ee. See the supported operating systems, desktop environments, and tiling window managers [here](https://github.com/BujjuIsABee/shimelinux#compatibility).
 
 [![Release](https://img.shields.io/github/v/release/BujjuIsABee/shimelinux?logo=github)](https://github.com/BujjuIsABee/shimelinux/releases)
 [![Issues](https://img.shields.io/github/issues/BujjuIsABee/shimelinux?logo=github)](https://github.com/BujjuIsABee/shimelinux/issues)
@@ -18,7 +18,7 @@ A port of Shimeji-ee desktop pet for Linux and BSD. It is compatible with any Sh
 
 ### Debian-based distributions
 
-If you are using **Debian** or a distribution based on Debian or **Ubuntu**, such as **Linux Mint**, you can download the `.deb` file [here](https://github.com/BujjuIsABee/shimelinux/releases).
+If you are using **Debian**, or a distribution based on Debian or **Ubuntu**, you can download the `.deb` file [here](https://github.com/BujjuIsABee/shimelinux/releases).
 
 ### RPM-based distributions
 
@@ -123,19 +123,19 @@ The `.jar` file will be in `build/libs`.
 
 ShimeLinux has been tested on the following operating systems and desktop environments:
 
-| Operating system| Desktop environment(s)| Install|
+| Operating system | Desktop environment(s)                                                                                                              | Install                                                                         |
 |------------------|-------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
-| Arch Linux| • Cinnamon <br/> • GNOME <br/> • Hyprland <br/> • i3 <br/> • KDE Plasma <br/> • Mango <br/> • niri <br/> • River <br/> • sway <br/>| [![AUR]](https://github.com/BujjuIsABee/shimelinux#arch-based-distributions)    |
-| Bazzite| • KDE Plasma| [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)|
-| Debian| • Budgie <br/> • KDE Plasma <br/> • LXQt <br/> • MATE| [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions)|
-| Fedora Linux| • KDE Plasma| [![.rpm]](https://github.com/BujjuIsABee/shimelinux#rpm-based-distributions)|
-| FreeBSD| • KDE Plasma <br/> • Xfce| [![.jar]](https://github.com/BujjuIsABee/shimelinux#other)|
-| Gentoo Linux| • KDE Plasma| [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)|
-| Linux Mint| • Cinnamon| [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions)|
-| NixOS| • KDE Plasma <br/> • niri| [![NUR]](https://github.com/BujjuIsABee/shimelinux#nix-and-nixos)|
-| Pop!_OS| • COSMIC| [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions)|
-| Ubuntu| • GNOME| [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions)|
-| Void Linux| • Xfce| [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)|
+| Arch Linux       | • Cinnamon <br/> • GNOME <br/> • Hyprland <br/> • i3 <br/> • KDE Plasma <br/> • Mango <br/> • niri <br/> • River <br/> • sway <br/> | [![AUR]](https://github.com/BujjuIsABee/shimelinux#arch-based-distributions)    |
+| Bazzite          | • KDE Plasma                                                                                                                        | [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)                   |
+| Debian           | • Budgie <br/> • KDE Plasma <br/> • LXQt <br/> • MATE                                                                               | [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions) |
+| Fedora Linux     | • KDE Plasma                                                                                                                        | [![.rpm]](https://github.com/BujjuIsABee/shimelinux#rpm-based-distributions)    |
+| FreeBSD          | • KDE Plasma <br/> • Xfce                                                                                                           | [![.jar]](https://github.com/BujjuIsABee/shimelinux#other)                      |
+| Gentoo Linux     | • KDE Plasma                                                                                                                        | [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)                   |
+| Linux Mint       | • Cinnamon                                                                                                                          | [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions) |
+| NixOS            | • KDE Plasma <br/> • niri                                                                                                           | [![NUR]](https://github.com/BujjuIsABee/shimelinux#nix-and-nixos)               |
+| Pop!_OS          | • COSMIC                                                                                                                            | [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions) |
+| Ubuntu           | • GNOME                                                                                                                             | [![.deb]](https://github.com/BujjuIsABee/shimelinux#debian-based-distributions) |
+| Void Linux       | • Xfce                                                                                                                              | [![Flatpak]](https://github.com/BujjuIsABee/shimelinux#other)                   |
 
 [AUR]: https://img.shields.io/badge/AUR-rgba(0,0,0,0)?style=flat-square&logo=archlinux
 [.deb]: https://img.shields.io/badge/.deb-rgba(0,0,0,0)?style=flat-square&logo=debian&logoColor=red
