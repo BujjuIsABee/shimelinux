@@ -19,6 +19,6 @@ body:
     id: solution
     attributes:
       label: Describe the solution
-      description: Explain how the feature should be added.
+      description: Explain how the feature should be implemented.
     validations:
       required: true
