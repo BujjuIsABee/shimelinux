@@ -64,6 +64,15 @@ object Platform {
     }
 
     /**
+     * Whether [currentDesktop] is a supported version of KDE Plasma.
+     */
+    val supportsKWinScrpt: Boolean by lazy {
+        val isKde = currentDesktop == "kde"
+        val kdeVersion = System.getenv("KDE_SESSION_VERSION").toIntOrNull() ?: 6
+        isKde && kdeVersion >= 6
+    }
+
+    /**
      * Whether [currentDesktop] should be assumed to support the wlr-layer-shell protocol.
      */
     val supportsWaylandLayerSurfaces: Boolean by lazy {

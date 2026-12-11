@@ -36,7 +36,7 @@ import io.github.bujjuisabee.shimelinux.virtual.NativeFactoryImpl as VirtualNati
  * The name of the environment chosen automatically based on [Platform.currentDesktop].
  */
 val defaultEnvironment: String = when {
-    Platform.currentDesktop.contains("kde") -> "kde"
+    Platform.supportsKWinScrpt -> "kde"
     Platform.isTilingWindowManager && Platform.supportsWaylandLayerSurfaces -> "wayland"
     else -> "generic"
 }
@@ -46,7 +46,7 @@ val defaultEnvironment: String = when {
  */
 val currentEnvironment: String
     get() = when (getProperty("Environment", "")) {
-        "kde" if (Platform.currentDesktop.contains("kde")) -> "kde"
+        "kde" if (Platform.supportsKWinScrpt) -> "kde"
         "wayland" if (Platform.supportsWaylandLayerSurfaces) -> "wayland"
         "generic" -> "generic"
         "virtual" -> "virtual"

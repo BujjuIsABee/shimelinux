@@ -671,7 +671,7 @@ class SettingsWindow(parent: Frame?, modal: Boolean) : JDialog(parent, modal) {
 
         environmentComboBox = JComboBox()
         environmentComboBox.addItem(automaticEnvironmentName)
-        if (Platform.currentDesktop.contains("kde")) {
+        if (Platform.supportsKWinScrpt) {
             environmentComboBox.addItem(kdeEnvironmentName)
         }
         if (Platform.supportsWaylandLayerSurfaces) {
@@ -680,7 +680,7 @@ class SettingsWindow(parent: Frame?, modal: Boolean) : JDialog(parent, modal) {
         environmentComboBox.addItem(genericEnvironmentName)
         environmentComboBox.addItem(virtualEnvironmentName)
         environmentComboBox.selectedItem = when (getProperty("Environment", "")) {
-            "kde" if (Platform.currentDesktop.contains("kde")) -> kdeEnvironmentName
+            "kde" if (Platform.supportsKWinScrpt) -> kdeEnvironmentName
             "wayland" if (Platform.supportsWaylandLayerSurfaces) -> waylandEnvironmentName
             "generic" -> genericEnvironmentName
             "virtual" -> virtualEnvironmentName
