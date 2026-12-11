@@ -46,6 +46,16 @@
         </screenshot>
     </screenshots>
     <releases>
+        <release version="1.5.1" date="2026-12-11">
+            <url type="details">https://github.com/BujjuIsABee/shimelinux/releases/tag/v1.5.1</url>
+            <description>
+                <p>Changelog:</p>
+                <ul>
+                    <li>Fixed a bug where sounds would only play when Sound Effects are disabled</li>
+                    <li>Fixed a bug where Shimeji would be moved to the top left corner of the screen when interacted with on older versions of KDE Plasma</li>
+                </ul>
+            </description>
+        </release>
         <release version="1.5.0" date="2026-11-13">
             <url type="details">https://github.com/BujjuIsABee/shimelinux/releases/tag/v1.5.0</url>
             <description>
