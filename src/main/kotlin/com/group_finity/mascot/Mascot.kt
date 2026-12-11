@@ -484,7 +484,7 @@ class Mascot(var imageSet: String) {
             // Play the sound
             try {
                 val sound = sound
-                if (!Main.getMascotBooleanSetting("Sounds", this) && sound != null && Sounds.contains(sound)) {
+                if (Main.getMascotBooleanSetting("Sounds", this) && sound != null && Sounds.contains(sound)) {
                     Sounds.getSound(sound)?.let { clip ->
                         if (!clip.isRunning) {
                             clip.stop()
