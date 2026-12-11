@@ -68,7 +68,7 @@ object Platform {
      */
     val supportsKWinScrpt: Boolean by lazy {
         val isKde = currentDesktop == "kde"
-        val kdeVersion = System.getenv("KDE_SESSION_VERSION").toIntOrNull() ?: 6
+        val kdeVersion = System.getenv("KDE_SESSION_VERSION")?.toIntOrNull() ?: 6
         isKde && kdeVersion >= 6
     }
 
