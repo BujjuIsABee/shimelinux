@@ -53,7 +53,6 @@ private val maskCache = mutableMapOf<GenericNativeImage, Area>()
 class GenericTranslucentWindow : TranslucentWindow, JWindow(gc) {
     private var image: GenericNativeImage? = null
     private var offset = Point(0, 0)
-    private val isTranslucencyCapable = graphicsConfiguration.isTranslucencyCapable
 
     init {
         System.setProperty("sun.awt.noerasebackground", "true") // fixes flickering
@@ -63,17 +62,13 @@ class GenericTranslucentWindow : TranslucentWindow, JWindow(gc) {
             type = Type.POPUP
         }
 
-        if (isTranslucencyCapable) {
-            background = Color(0, 0, 0, 0)
-            rootPane.background = background
-        }
+        background = Color(0, 0, 0, 0)
+        rootPane.background = background
     }
 
     override fun paint(g: Graphics) {
         image?.let {
-            if (isTranslucencyCapable) {
-                updateWindowMask()
-            }
+            updateWindowMask()
 
             val g2d = g as Graphics2D
             g2d.composite = AlphaComposite.Src
