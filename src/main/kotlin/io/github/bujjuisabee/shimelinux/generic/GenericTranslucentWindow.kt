@@ -84,6 +84,8 @@ class GenericTranslucentWindow : TranslucentWindow, JWindow(gc) {
         super.setBounds(newBounds)
     }
 
+    override fun getGraphicsConfiguration(): GraphicsConfiguration? = gc
+
     override fun asComponent(): Component = this
 
     override fun setImage(image: NativeImage) {
