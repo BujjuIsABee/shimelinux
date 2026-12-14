@@ -59,7 +59,7 @@ object Platform {
      * Whether [currentDesktop] is a tiling window manager.
      */
     val isTilingWindowManager: Boolean by lazy {
-        val tilingWMs = listOf("awesome", "cosmic", "dwm", "hyprland", "i3", "mango", "niri", "river", "sway", "xmonad")
+        val tilingWMs = listOf("awesome", "cosmic", "dwm", "hyprland", "i3", "mango", "niri", "river", "sway", "umbriel", "xmonad")
         tilingWMs.any { currentDesktop.contains(it) }
     }
 
@@ -76,7 +76,7 @@ object Platform {
      * Whether [currentDesktop] should be assumed to support the wlr-layer-shell protocol.
      */
     val supportsWaylandLayerSurfaces: Boolean by lazy {
-        val unsupportedDE = listOf("cinnamon", "gnome").any { currentDesktop.contains(it) }
+        val unsupportedDE = listOf("gnome").any { currentDesktop.contains(it) }
         val unsupportedOS = osName != BuildConfig.TARGET_OS || osArch != BuildConfig.TARGET_ARCH
         val isSandboxed = isFlatpak && !currentDesktop.contains("kde")
         sessionType == "wayland" && !unsupportedDE && !unsupportedOS && !isSandboxed
