@@ -25,7 +25,7 @@
 use core::slice;
 use std::{
     collections::HashMap,
-    sync::{LazyLock, mpsc},
+    sync::{Mutex, mpsc},
     thread,
 };
 
@@ -53,9 +53,184 @@ use wayland_cursor::CursorTheme;
 
 use crate::state::{CursorState, LayerState, Rect, SCREEN_RECT, State};
 
-/// Used to create and manage layer surfaces. When first accessed, it creates the sender and
-/// receiver, connects to the Wayland server, and starts the event loop.
-static EVENT_SENDER: LazyLock<mpsc::Sender<Event>> = LazyLock::new(|| {
+/// Used to create and manage layer surfaces.
+static EVENT_SENDER: Mutex<Option<mpsc::Sender<Event>>> = Mutex::new(None);
+
+enum Event {
+    CreateLayer(i32, i32, Global<MouseEventReceiver<'static>>, bool),
+    SetBounds(i32, i32, i32, i32, i32),
+    SetImage(i32, &'static [i32]),
+    SetCursor(bool),
+    Dispose(i32),
+}
+
+bind_java_type! {
+    pub MouseEventReceiver => io.github.bujjuisabee.shimelinux.wayland.lib.MouseEventReceiver,
+    methods {
+        fn update_cursor(
+            left_pressed: jboolean,
+            right_pressed: jboolean,
+            left_released: jboolean,
+            right_released: jboolean,
+            position_x: jint,
+            position_y: jint,
+        )
+    }
+}
+
+bind_java_type! {
+    WaylandLib => io.github.bujjuisabee.shimelinux.wayland.lib.WaylandLib,
+    type_map {
+        MouseEventReceiver => io.github.bujjuisabee.shimelinux.wayland.lib.MouseEventReceiver,
+    },
+    native_methods {
+        extern fn create_layer(id: jint, layer: jint, mouse_event_receiver: MouseEventReceiver, use_input_region: jboolean),
+        extern fn set_bounds(id: jint, x: jint, y: jint, width: jint, height: jint),
+        extern fn set_image(id: jint, rgb: [jint]),
+        extern fn set_cursor(use_hand: jboolean),
+        extern fn get_screen_rect() -> [jint],
+        extern fn dispose(id: jint),
+    },
+}
+
+impl WaylandLibNativeInterface for WaylandLibAPI {
+    type Error = jni::errors::Error;
+
+    /// Creates a Wayland layer surface with the given `id`. Mouse events will be sent to
+    /// `mouse_event_receiver`. If `use_input_region` is true, mouse events on fully transparent
+    /// pixels will be ignored.
+    ///
+    /// `layer` is a number corresponding to the layer that the surface will be displayed on.
+    /// Options include:
+    /// - Background (0)
+    /// - Bottom (1)
+    /// - Top (2)
+    /// - Overlay (3)
+    fn create_layer<'local>(
+        env: &mut Env<'local>,
+        _this: WaylandLib<'local>,
+        id: jint,
+        layer: jint,
+        mouse_event_receiver: MouseEventReceiver<'local>,
+        use_input_region: jboolean,
+    ) -> jni::errors::Result<()> {
+        let mut sender_guard = EVENT_SENDER.lock().unwrap();
+        let sender = sender_guard.get_or_insert_with(init);
+
+        sender
+            .send(Event::CreateLayer(
+                id,
+                layer,
+                env.new_global_ref(mouse_event_receiver).unwrap(),
+                use_input_region,
+            ))
+            .expect("Failed to send CreateLayer event");
+
+        Ok(())
+    }
+
+    /// Sets the bounds of the layer surface with the given `id`.
+    fn set_bounds<'local>(
+        _env: &mut Env<'local>,
+        _this: WaylandLib<'local>,
+        id: jint,
+        x: jint,
+        y: jint,
+        width: jint,
+        height: jint,
+    ) -> jni::errors::Result<()> {
+        let mut sender_guard = EVENT_SENDER.lock().unwrap();
+        let sender = sender_guard.get_or_insert_with(init);
+
+        sender
+            .send(Event::SetBounds(
+                id,
+                x.max(-width + 1),
+                y.max(-height + 1),
+                width.max(1),
+                height.max(1),
+            ))
+            .expect("Failed to send SetBounds event");
+
+        Ok(())
+    }
+
+    /// Displays the `rgb` pixel data on the layer surface with the given `id`.
+    fn set_image<'local>(
+        env: &mut Env<'local>,
+        _this: WaylandLib<'local>,
+        id: jint,
+        rgb: JIntArray,
+    ) -> jni::errors::Result<()> {
+        let elements = unsafe { rgb.get_elements_critical(env, ReleaseMode::NoCopyBack)? };
+        let slice = unsafe { slice::from_raw_parts(elements.as_ptr(), elements.len()) };
+
+        let mut sender_guard = EVENT_SENDER.lock().unwrap();
+        let sender = sender_guard.get_or_insert_with(init);
+
+        sender
+            .send(Event::SetImage(id, slice))
+            .expect("Failed to send SetImage event");
+
+        Ok(())
+    }
+
+    /// Sets the cursor to a hand if `use_hand` is true, or to the regular cursor if it is false.
+    fn set_cursor<'local>(
+        _env: &mut Env<'local>,
+        _this: WaylandLib<'local>,
+        use_hand: jboolean,
+    ) -> jni::errors::Result<()> {
+        let mut sender_guard = EVENT_SENDER.lock().unwrap();
+        let sender = sender_guard.get_or_insert_with(init);
+
+        sender
+            .send(Event::SetCursor(use_hand))
+            .expect("Failed to send SetCursor event");
+
+        Ok(())
+    }
+
+    /// Gets the `x`, `y`, `width`, and `height` of `SCREEN_RECT` as a `JIntArray`.
+    fn get_screen_rect<'local>(
+        env: &mut Env<'local>,
+        _this: WaylandLib<'local>,
+    ) -> jni::errors::Result<JIntArray<'local>> {
+        let array = env.new_int_array(4)?;
+        let screen_rect = SCREEN_RECT.lock().unwrap();
+        array.set_region(
+            env,
+            0,
+            &[
+                screen_rect.x,
+                screen_rect.y,
+                screen_rect.width,
+                screen_rect.height,
+            ],
+        )?;
+
+        Ok(array)
+    }
+
+    /// Destroys the layer surface with the given `id`.
+    fn dispose<'local>(
+        _env: &mut Env<'local>,
+        _this: WaylandLib<'local>,
+        id: jint,
+    ) -> jni::errors::Result<()> {
+        let mut sender_guard = EVENT_SENDER.lock().unwrap();
+        let sender = sender_guard.get_or_insert_with(init);
+
+        sender
+            .send(Event::Dispose(id))
+            .expect("Failed to send Dispose event");
+
+        Ok(())
+    }
+}
+
+/// Connects to the Wayland server, starts the event loop, and returns the event sender.
+fn init() -> mpsc::Sender<Event> {
     // Create the event sender and receiver
     let (sender, receiver) = mpsc::channel::<Event>();
 
@@ -89,10 +264,8 @@ static EVENT_SENDER: LazyLock<mpsc::Sender<Event>> = LazyLock::new(|| {
     // Spawn a thread for the event loop
     thread::spawn(move || {
         let _ = jvm.attach_current_thread(|_env| -> jni::errors::Result<()> {
-            loop {
-                if !state.layers.is_empty() {
-                    let _ = event_queue.blocking_dispatch(&mut state);
-                }
+            'outer: loop {
+                let _ = event_queue.blocking_dispatch(&mut state);
 
                 // Handle events
                 while let Ok(event) = receiver.try_recv() {
@@ -183,9 +356,9 @@ static EVENT_SENDER: LazyLock<mpsc::Sender<Event>> = LazyLock::new(|| {
                                 layer.mouse_event_receiver.into_raw();
                             }
 
-                            // Dispatch events to destroy the surface immediately
                             if state.layers.is_empty() {
-                                let _ = event_queue.blocking_dispatch(&mut state);
+                                EVENT_SENDER.lock().unwrap().take();
+                                break 'outer Ok(());
                             }
                         }
                     }
@@ -195,162 +368,4 @@ static EVENT_SENDER: LazyLock<mpsc::Sender<Event>> = LazyLock::new(|| {
     });
 
     sender
-});
-
-enum Event {
-    CreateLayer(i32, i32, Global<MouseEventReceiver<'static>>, bool),
-    SetBounds(i32, i32, i32, i32, i32),
-    SetImage(i32, &'static [i32]),
-    SetCursor(bool),
-    Dispose(i32),
-}
-
-bind_java_type! {
-    pub MouseEventReceiver => io.github.bujjuisabee.shimelinux.wayland.lib.MouseEventReceiver,
-    methods {
-        fn update_cursor(
-            left_pressed: jboolean,
-            right_pressed: jboolean,
-            left_released: jboolean,
-            right_released: jboolean,
-            position_x: jint,
-            position_y: jint,
-        )
-    }
-}
-
-bind_java_type! {
-    WaylandLib => io.github.bujjuisabee.shimelinux.wayland.lib.WaylandLib,
-    type_map {
-        MouseEventReceiver => io.github.bujjuisabee.shimelinux.wayland.lib.MouseEventReceiver,
-    },
-    native_methods {
-        extern fn create_layer(id: jint, layer: jint, mouse_event_receiver: MouseEventReceiver, use_input_region: jboolean),
-        extern fn set_bounds(id: jint, x: jint, y: jint, width: jint, height: jint),
-        extern fn set_image(id: jint, rgb: [jint]),
-        extern fn set_cursor(use_hand: jboolean),
-        extern fn get_screen_rect() -> [jint],
-        extern fn dispose(id: jint),
-    },
-}
-
-impl WaylandLibNativeInterface for WaylandLibAPI {
-    type Error = jni::errors::Error;
-
-    /// Creates a Wayland layer surface with the given `id`. Mouse events will be sent to
-    /// `mouse_event_receiver`. If `use_input_region` is true, mouse events on fully transparent
-    /// pixels will be ignored.
-    ///
-    /// `layer` is a number corresponding to the layer that the surface will be displayed on.
-    /// Options include:
-    /// - Background (0)
-    /// - Bottom (1)
-    /// - Top (2)
-    /// - Overlay (3)
-    fn create_layer<'local>(
-        env: &mut Env<'local>,
-        _this: WaylandLib<'local>,
-        id: jint,
-        layer: jint,
-        mouse_event_receiver: MouseEventReceiver<'local>,
-        use_input_region: jboolean,
-    ) -> jni::errors::Result<()> {
-        EVENT_SENDER
-            .send(Event::CreateLayer(
-                id,
-                layer,
-                env.new_global_ref(mouse_event_receiver).unwrap(),
-                use_input_region,
-            ))
-            .expect("Failed to send CreateLayer event");
-
-        Ok(())
-    }
-
-    /// Sets the bounds of the layer surface with the given `id`.
-    fn set_bounds<'local>(
-        _env: &mut Env<'local>,
-        _this: WaylandLib<'local>,
-        id: jint,
-        x: jint,
-        y: jint,
-        width: jint,
-        height: jint,
-    ) -> jni::errors::Result<()> {
-        EVENT_SENDER
-            .send(Event::SetBounds(
-                id,
-                x.max(-width + 1),
-                y.max(-height + 1),
-                width.max(1),
-                height.max(1),
-            ))
-            .expect("Failed to send SetBounds event");
-
-        Ok(())
-    }
-
-    /// Displays the `rgb` pixel data on the layer surface with the given `id`.
-    fn set_image<'local>(
-        env: &mut Env<'local>,
-        _this: WaylandLib<'local>,
-        id: jint,
-        rgb: JIntArray,
-    ) -> jni::errors::Result<()> {
-        let elements = unsafe { rgb.get_elements_critical(env, ReleaseMode::NoCopyBack)? };
-        let slice = unsafe { slice::from_raw_parts(elements.as_ptr(), elements.len()) };
-
-        EVENT_SENDER
-            .send(Event::SetImage(id, slice))
-            .expect("Failed to send SetImage event");
-
-        Ok(())
-    }
-
-    /// Sets the cursor to a hand if `use_hand` is true, or to the regular cursor if it is false.
-    fn set_cursor<'local>(
-        _env: &mut Env<'local>,
-        _this: WaylandLib<'local>,
-        use_hand: jboolean,
-    ) -> jni::errors::Result<()> {
-        EVENT_SENDER
-            .send(Event::SetCursor(use_hand))
-            .expect("Failed to send SetCursor event");
-
-        Ok(())
-    }
-
-    /// Gets the `x`, `y`, `width`, and `height` of `SCREEN_RECT` as a `JIntArray`.
-    fn get_screen_rect<'local>(
-        env: &mut Env<'local>,
-        _this: WaylandLib<'local>,
-    ) -> jni::errors::Result<JIntArray<'local>> {
-        let array = env.new_int_array(4)?;
-        let screen_rect = SCREEN_RECT.lock().unwrap();
-        array.set_region(
-            env,
-            0,
-            &[
-                screen_rect.x,
-                screen_rect.y,
-                screen_rect.width,
-                screen_rect.height,
-            ],
-        )?;
-
-        Ok(array)
-    }
-
-    /// Destroys the layer surface with the given `id`.
-    fn dispose<'local>(
-        _env: &mut Env<'local>,
-        _this: WaylandLib<'local>,
-        id: jint,
-    ) -> jni::errors::Result<()> {
-        EVENT_SENDER
-            .send(Event::Dispose(id))
-            .expect("Failed to send Dispose event");
-
-        Ok(())
-    }
 }
