@@ -137,11 +137,11 @@ object WaylandPopupFactory : PopupFactory() {
         }
 
         private fun closeSubmenu() {
-            val submenu = submenu ?: return
-            submenu.menu?.putClientProperty("WaylandPopup.isShowing", false)
-            submenu.hide()
-
-            this.submenu = null
+            submenu?.let {
+                it.menu?.putClientProperty("WaylandPopup.isShowing", false)
+                it.hide()
+                submenu = null
+            }
         }
 
         private fun getSubmenuOrigin(positionX: Int, positionY: Int, menu: JMenu): Point {
@@ -149,13 +149,14 @@ object WaylandPopupFactory : PopupFactory() {
             val submenuSize = menu.popupMenu.preferredSize
 
             val xOffset = UIManager.getInt("Menu.submenuPopupOffsetX")
+            val yOffset = UIManager.getInt("Menu.submenuPopupOffsetY")
             var x = positionX + menu.width + xOffset
+            var y = positionY + menu.y + yOffset
+
+            // Adjust position if it's offscreen
             if (x + submenuSize.width >= screenBounds.x + screenBounds.width) {
                 x = positionX - submenuSize.width - xOffset
             }
-
-            val yOffset = UIManager.getInt("Menu.submenuPopupOffsetY")
-            var y = positionY + menu.y + yOffset
             if (y + submenuSize.height >= screenBounds.y + screenBounds.height) {
                 y = positionY + menu.y + menu.height - submenuSize.height - yOffset
             }

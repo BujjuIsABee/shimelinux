@@ -44,7 +44,7 @@ private val gc: GraphicsConfiguration? = GraphicsEnvironment.getLocalGraphicsEnv
 private val maskCache = mutableMapOf<GenericNativeImage, Area>()
 
 /**
- * A cross-platform window that displays an image.
+ * A window that displays a [GenericNativeImage].
  *
  * @author Yuki Yamada
  * @author Shimeji-ee Group

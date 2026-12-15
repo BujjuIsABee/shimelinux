@@ -73,7 +73,7 @@ class ScanJump(
 
     /**
      * Whether half of the distance between the [mascot] and the [target] mascot should be subtracted from the vertical
-     * distance every frame.
+     * distance every tick.
      */
     private val arc: Boolean
         get() = eval(schema.getString(PARAMETER_ARC), DEFAULT_ARC)

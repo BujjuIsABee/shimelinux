@@ -56,7 +56,7 @@ class ComplexJump(
     private var isScanEnabled = false
 
     /**
-     * The characteristics of the action, separated by a forward slash. Options include:
+     * The characteristics of the action, separated by '/'. Options include:
      * - Breed
      * - Scan
      */
@@ -103,7 +103,7 @@ class ComplexJump(
 
     /**
      * Whether half of the distance between the [mascot] and the target position should be subtracted from the vertical
-     * distance every frame.
+     * distance every tick.
      */
     private val arc: Boolean
         get() = eval(schema.getString(PARAMETER_ARC), DEFAULT_ARC)

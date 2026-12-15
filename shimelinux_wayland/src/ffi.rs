@@ -53,8 +53,7 @@ use wayland_cursor::CursorTheme;
 
 use crate::state::{CursorState, LayerState, Rect, SCREEN_RECT, State};
 
-/// Used to create and manage layer surfaces.
-static EVENT_SENDER: Mutex<Option<mpsc::Sender<Event>>> = Mutex::new(None);
+static SENDER: Mutex<Option<mpsc::Sender<Event>>> = Mutex::new(None);
 
 enum Event {
     CreateLayer(i32, i32, Global<MouseEventReceiver<'static>>, bool),
@@ -96,16 +95,7 @@ bind_java_type! {
 impl WaylandLibNativeInterface for WaylandLibAPI {
     type Error = jni::errors::Error;
 
-    /// Creates a Wayland layer surface with the given `id`. Mouse events will be sent to
-    /// `mouse_event_receiver`. If `use_input_region` is true, mouse events on fully transparent
-    /// pixels will be ignored.
-    ///
-    /// `layer` is a number corresponding to the layer that the surface will be displayed on.
-    /// Options include:
-    /// - Background (0)
-    /// - Bottom (1)
-    /// - Top (2)
-    /// - Overlay (3)
+    /// Creates a Wayland layer surface with the given `id`.
     fn create_layer<'local>(
         env: &mut Env<'local>,
         _this: WaylandLib<'local>,
@@ -114,10 +104,9 @@ impl WaylandLibNativeInterface for WaylandLibAPI {
         mouse_event_receiver: MouseEventReceiver<'local>,
         use_input_region: jboolean,
     ) -> jni::errors::Result<()> {
-        let mut sender_guard = EVENT_SENDER.lock().unwrap();
-        let sender = sender_guard.get_or_insert_with(init);
-
+        let mut sender = SENDER.lock().unwrap();
         sender
+            .get_or_insert_with(init)
             .send(Event::CreateLayer(
                 id,
                 layer,
@@ -139,10 +128,9 @@ impl WaylandLibNativeInterface for WaylandLibAPI {
         width: jint,
         height: jint,
     ) -> jni::errors::Result<()> {
-        let mut sender_guard = EVENT_SENDER.lock().unwrap();
-        let sender = sender_guard.get_or_insert_with(init);
-
+        let mut sender = SENDER.lock().unwrap();
         sender
+            .get_or_insert_with(init)
             .send(Event::SetBounds(
                 id,
                 x.max(-width + 1),
@@ -165,10 +153,9 @@ impl WaylandLibNativeInterface for WaylandLibAPI {
         let elements = unsafe { rgb.get_elements_critical(env, ReleaseMode::NoCopyBack)? };
         let slice = unsafe { slice::from_raw_parts(elements.as_ptr(), elements.len()) };
 
-        let mut sender_guard = EVENT_SENDER.lock().unwrap();
-        let sender = sender_guard.get_or_insert_with(init);
-
+        let mut sender = SENDER.lock().unwrap();
         sender
+            .get_or_insert_with(init)
             .send(Event::SetImage(id, slice))
             .expect("Failed to send SetImage event");
 
@@ -181,17 +168,16 @@ impl WaylandLibNativeInterface for WaylandLibAPI {
         _this: WaylandLib<'local>,
         use_hand: jboolean,
     ) -> jni::errors::Result<()> {
-        let mut sender_guard = EVENT_SENDER.lock().unwrap();
-        let sender = sender_guard.get_or_insert_with(init);
-
+        let mut sender = SENDER.lock().unwrap();
         sender
+            .get_or_insert_with(init)
             .send(Event::SetCursor(use_hand))
             .expect("Failed to send SetCursor event");
 
         Ok(())
     }
 
-    /// Gets the `x`, `y`, `width`, and `height` of `SCREEN_RECT` as a `JIntArray`.
+    /// Returns the bounds of the screen that layer surfaces are displayed on as a `JIntArray`.
     fn get_screen_rect<'local>(
         env: &mut Env<'local>,
         _this: WaylandLib<'local>,
@@ -218,10 +204,9 @@ impl WaylandLibNativeInterface for WaylandLibAPI {
         _this: WaylandLib<'local>,
         id: jint,
     ) -> jni::errors::Result<()> {
-        let mut sender_guard = EVENT_SENDER.lock().unwrap();
-        let sender = sender_guard.get_or_insert_with(init);
-
+        let mut sender = SENDER.lock().unwrap();
         sender
+            .get_or_insert_with(init)
             .send(Event::Dispose(id))
             .expect("Failed to send Dispose event");
 
@@ -229,16 +214,13 @@ impl WaylandLibNativeInterface for WaylandLibAPI {
     }
 }
 
-/// Connects to the Wayland server, starts the event loop, and returns the event sender.
 fn init() -> mpsc::Sender<Event> {
-    // Create the event sender and receiver
-    let (sender, receiver) = mpsc::channel::<Event>();
+    // Create the sender and receiver
+    let (tx, rx) = mpsc::channel::<Event>();
 
-    // Connect to the Wayland server
-    let conn = Connection::connect_to_env().expect("Failed to connect to Wayland server");
+    let conn = Connection::connect_to_env().unwrap();
     let (globals, mut event_queue) = registry_queue_init(&conn).unwrap();
     let qh = event_queue.handle();
-
     let compositor = CompositorState::bind(&globals, &qh).expect("wl_compositor not available");
     let layer_shell = LayerShell::bind(&globals, &qh).expect("wlr_layer_shell not available");
     let shm = Shm::bind(&globals, &qh).expect("wl_shm not available");
@@ -258,17 +240,14 @@ fn init() -> mpsc::Sender<Event> {
         layers: HashMap::new(),
     };
 
-    // Get a JavaVM so it can be attached to the thread
-    let jvm = JavaVM::singleton().expect("Failed to get a JavaVM");
-
-    // Spawn a thread for the event loop
     thread::spawn(move || {
+        // Attach the thread to a Java VM
+        let jvm = JavaVM::singleton().unwrap();
         let _ = jvm.attach_current_thread(|_env| -> jni::errors::Result<()> {
             'outer: loop {
                 let _ = event_queue.blocking_dispatch(&mut state);
 
-                // Handle events
-                while let Ok(event) = receiver.try_recv() {
+                while let Ok(event) = rx.try_recv() {
                     match event {
                         Event::CreateLayer(id, layer, mouse_event_receiver, use_input_region) => {
                             let surface = state.compositor_state.create_surface(&qh);
@@ -357,7 +336,7 @@ fn init() -> mpsc::Sender<Event> {
                             }
 
                             if state.layers.is_empty() {
-                                EVENT_SENDER.lock().unwrap().take();
+                                SENDER.lock().unwrap().take();
                                 break 'outer Ok(());
                             }
                         }
@@ -367,5 +346,5 @@ fn init() -> mpsc::Sender<Event> {
         });
     });
 
-    sender
+    tx
 }

@@ -39,7 +39,8 @@ class MinimizeIE(
     animations: List<Animation>,
     context: VariableMap
 ) : Animate(schema, animations, context) {
-    override fun hasNext(): Boolean = super.hasNext() && Main.getMascotBooleanSetting("Throwing", mascot) && environment.activeIE.isVisible
+    override fun hasNext(): Boolean =
+        super.hasNext() && Main.getMascotBooleanSetting("Throwing", mascot) && environment.activeIE.isVisible
 
     override fun tick() {
         super.tick()

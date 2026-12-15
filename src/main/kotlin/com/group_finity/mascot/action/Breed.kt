@@ -80,13 +80,13 @@ class Breed(
             get() = Main.getMascotBooleanSetting(if (bornTransient) "Transients" else "Breeding", action.mascot)
 
         /**
-         * Whether the current frame is a multiple of the [bornInterval].
+         * Whether [time] is divisible by the [bornInterval].
          */
         val isIntervalFrame: Boolean
             get() = action.time % bornInterval == 0
 
         /**
-         * Whether the current frame is the penultimate frame of the [action]'s [animation].
+         * Whether the current frame is the second-to-last frame of the [action]'s [animation].
          */
         val isPenultimateFrame: Boolean
             get() = action.time == checkNotNull(action.animation).duration - 1

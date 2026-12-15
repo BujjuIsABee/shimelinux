@@ -70,7 +70,7 @@ class ComplexMove(
         get() = animations.firstOrNull { it.isEffective(variables) && isTurning != it.isTurn }
 
     /**
-     * The characteristics of the action, separated by a forward slash. Options include:
+     * The characteristics of the action, separated by '/'. Options include:
      * - Breed
      * - Scan
      */

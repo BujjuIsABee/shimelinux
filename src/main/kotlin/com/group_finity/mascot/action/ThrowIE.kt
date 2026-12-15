@@ -58,7 +58,8 @@ class ThrowIE(
     private val gravity: Double
         get() = eval<Number>(schema.getString(PARAMETER_GRAVITY), DEFAULT_GRAVITY).toDouble()
 
-    override fun hasNext(): Boolean = super.hasNext() && Main.getMascotBooleanSetting("Throwing", mascot) && environment.activeIE.isVisible
+    override fun hasNext(): Boolean =
+        super.hasNext() && Main.getMascotBooleanSetting("Throwing", mascot) && environment.activeIE.isVisible
 
     override fun tick() {
         super.tick()

@@ -32,9 +32,9 @@ import java.util.ResourceBundle
 /**
  * The base implementation of an action.
  *
- * @param schema The schema used for the [mascot]'s configuration.
- * @param animations The animations that the action plays.
- * @param variables A collection of variables from the [mascot]'s configuration.
+ * @param schema The schema used for the [mascot]'s configuration
+ * @param animations The animations that the action plays
+ * @param variables The variables from the [mascot]'s configuration
  *
  * @author Yuki Yamada
  * @author Shimeji-ee Group
@@ -170,7 +170,7 @@ abstract class ActionBase(
      * Returns the value of the variable in [variables] with the specified [name], cast as [T], or [defaultValue] if the
      * variable does not exist.
      *
-     * @throws ClassCastException if the value is not [T]
+     * @throws ClassCastException if the variable's value is not [T]
      * @throws VariableException if the variable's value cannot be evaluated
      */
     internal inline fun <reified T> eval(name: String, defaultValue: T): T = synchronized(variables) {

@@ -63,19 +63,19 @@ open class Fall(
         get() = eval<Number>(schema.getString(PARAMETER_INITIALVY), DEFAULT_INITIALVY).toInt()
 
     /**
-     * A fractional multiplier that is applied to the horizontal velocity every frame.
+     * A fractional multiplier that is applied to the horizontal velocity every tick.
      */
     private val resistanceX: Double
         get() = eval<Number>(schema.getString(PARAMETER_RESISTANCEX), DEFAULT_RESISTANCEX).toDouble()
 
     /**
-     * A fractional multiplier that is applied to the vertical velocity every frame.
+     * A fractional multiplier that is applied to the vertical velocity every tick.
      */
     private val resistanceY: Double
         get() = eval<Number>(schema.getString(PARAMETER_RESISTANCEY), DEFAULT_RESISTANCEY).toDouble()
 
     /**
-     * Subtracted from the vertical velocity every frame.
+     * Subtracted from the vertical velocity every tick.
      */
     private val gravity: Double
         get() = eval<Number>(schema.getString(PARAMETER_GRAVITY), DEFAULT_GRAVITY).toDouble()

@@ -63,7 +63,9 @@ class Transform(
         super.tick()
 
         val animation = checkNotNull(animation)
-        if (Main.getMascotBooleanSetting("Transformation", mascot) && (time == animation.duration - 1 || animation.duration == 1)) {
+        if (Main.getMascotBooleanSetting("Transformation", mascot) &&
+            (time == animation.duration - 1 || animation.duration == 1)
+        ) {
             transform()
         }
     }

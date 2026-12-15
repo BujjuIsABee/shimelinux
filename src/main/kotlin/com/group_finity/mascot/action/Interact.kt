@@ -53,7 +53,8 @@ class Interact(
     private val behavior: String
         get() = eval(schema.getString(PARAMETER_BEHAVIOUR), DEFAULT_BEHAVIOUR)
 
-    override fun hasNext(): Boolean = super.hasNext() && mascot.manager?.hasOverlappingMascotsAtPoint(mascot.anchor) == true
+    override fun hasNext(): Boolean =
+        super.hasNext() && mascot.manager?.hasOverlappingMascotsAtPoint(mascot.anchor) == true
 
     override fun tick() {
         super.tick()

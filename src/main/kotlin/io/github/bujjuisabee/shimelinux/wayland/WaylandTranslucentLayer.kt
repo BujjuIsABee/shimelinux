@@ -28,7 +28,7 @@ import io.github.bujjuisabee.shimelinux.wayland.lib.MouseEventReceiver
 import java.awt.Component
 
 /**
- * A Wayland layer surface that displays an image.
+ * A Wayland layer surface that displays a [WaylandNativeImage].
  *
  * @author Bujju
  */
@@ -56,7 +56,7 @@ class WaylandTranslucentLayer : TranslucentWindow, MouseEventReceiver {
     override fun setAlwaysOnTop(value: Boolean) {}
 
     override fun bringToFront() {
-        // Recreate the layer surface so it appears above all others
+        // Destroy and recreate the layer surface
         layer.let { previous ->
             layer = WaylandLayer(this, true)
             layer.bounds = previous.bounds

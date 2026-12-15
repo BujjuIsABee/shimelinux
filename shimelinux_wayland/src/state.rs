@@ -56,8 +56,6 @@ use wayland_client::{
 
 use crate::ffi::MouseEventReceiver;
 
-/// A `Rect` that stores the logical position and size of the screen that layer surfaces are
-/// displayed on.
 pub static SCREEN_RECT: LazyLock<Mutex<Rect>> = LazyLock::new(|| Mutex::new(Rect::default()));
 
 #[derive(Default)]
@@ -354,7 +352,7 @@ impl LayerState {
         if self.image_changed {
             let (buffer, canvas) = pool
                 .create_buffer(width, height, stride, Format::Argb8888)
-                .expect("Failed to create buffer");
+                .unwrap();
 
             if !self.rgb.is_empty() {
                 // Update image
@@ -388,8 +386,6 @@ impl LayerState {
         surface.commit();
     }
 
-    /// Updates the layer surface's input region so mouse events that occur over fully transparent
-    /// pixels will be ignored.
     pub fn update_input_region(&mut self) {
         let mut rects: Vec<Rect> = Vec::new();
         let width = self.bounds.width;
