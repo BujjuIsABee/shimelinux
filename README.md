@@ -98,7 +98,19 @@ First, install the following build dependencies:
 - libxkbcommon
 - pkg-config
 
-For Arch:
+**Debian/Ubuntu:**
+
+```
+sudo apt install openjdk-21-jdk cargo libxkbcommon-dev pkg-config
+```
+
+**Fedora:**
+
+```
+sudo dnf install java-25-openjdk rust cargo libxkbcommon-devel pkgconf-pkg-config
+```
+
+**Arch:**
 
 ```
 sudo pacman -S jdk21-openjdk cargo libxkbcommon pkgconf
