@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 NAME='shimelinux'
-VERSION='1.5.1'
+VERSION='1.5.2'
 RELEASE='1%{?dist}'
 SUMMARY='An unofficial Linux port of Shimeji-ee Desktop Pet'
 BUILD_ARCH='noarch'

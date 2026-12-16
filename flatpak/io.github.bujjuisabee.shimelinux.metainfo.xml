@@ -46,6 +46,18 @@
         </screenshot>
     </screenshots>
     <releases>
+        <release version="1.5.2" date="2026-12-16">
+            <url type="details">https://github.com/BujjuIsABee/shimelinux/releases/tag/v1.5.2</url>
+            <description>
+                <p>Changelog:</p>
+                <ul>
+                    <li>Added support for the Umbriel compositor.</li>
+                    <li>Fixed a bug where Shimeji would sometimes be displayed with a black background.</li>
+                    <li>Fixed a bug where the cursor would not be displayed properly when hovering over Shimeji on the Wayland environment.</li>
+                    <li>Fixed a bug where the bottom of the General tab in settings would sometimes be partially cut off.</li>
+                </ul>
+            </description>
+        </release>
         <release version="1.5.1" date="2026-12-11">
             <url type="details">https://github.com/BujjuIsABee/shimelinux/releases/tag/v1.5.1</url>
             <description>
