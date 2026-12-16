@@ -34,7 +34,10 @@ use smithay_client_toolkit::{
     registry_handlers,
     seat::{
         Capability, SeatHandler, SeatState,
-        pointer::{BTN_LEFT, BTN_RIGHT, PointerEvent, PointerEventKind, PointerHandler},
+        pointer::{
+            BTN_LEFT, BTN_RIGHT, PointerEvent, PointerEventKind, PointerHandler, ThemeSpec,
+            ThemedPointer,
+        },
     },
     shell::{
         WaylandSurface,
@@ -85,8 +88,7 @@ pub struct State {
     pub shm: Shm,
     pub pool: SlotPool,
     pub output: Option<WlOutput>,
-    pub pointer: Option<WlPointer>,
-    pub pointer_surface: Option<WlSurface>,
+    pub pointer: Option<ThemedPointer>,
     pub serial: Option<u32>,
     pub layers: HashMap<i32, LayerState>,
 }
@@ -237,7 +239,17 @@ impl SeatHandler for State {
         capability: Capability,
     ) {
         if capability == Capability::Pointer && self.pointer.is_none() {
-            self.pointer = self.seat_state.get_pointer(qh, &seat).ok();
+            let surface = self.compositor_state.create_surface(qh);
+            self.pointer = self
+                .seat_state
+                .get_pointer_with_theme::<_, ()>(
+                    qh,
+                    &seat,
+                    self.shm.wl_shm(),
+                    surface,
+                    ThemeSpec::default(),
+                )
+                .ok();
         }
     }
 
@@ -249,7 +261,7 @@ impl SeatHandler for State {
         capability: Capability,
     ) {
         if capability == Capability::Pointer && self.pointer.is_some() {
-            self.pointer.take().unwrap().release();
+            self.pointer.take();
         }
     }
 
@@ -291,13 +303,6 @@ impl PointerHandler for State {
                     }
                     Motion { .. } => {}
                     Axis { .. } => {}
-                }
-
-                // Update cursor surface
-                if let (Some(pointer), Some(serial), Some(surface)) =
-                    (&self.pointer, self.serial, &self.pointer_surface)
-                {
-                    pointer.set_cursor(serial, Some(surface), 0, 0);
                 }
 
                 // Update cursor position

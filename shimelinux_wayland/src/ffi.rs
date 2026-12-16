@@ -41,7 +41,7 @@ use smithay_client_toolkit::{
     compositor::CompositorState,
     output::OutputState,
     registry::RegistryState,
-    seat::SeatState,
+    seat::{SeatState, pointer::CursorIcon},
     shell::{
         WaylandSurface,
         wlr_layer::{Anchor, Layer, LayerShell},
@@ -49,7 +49,6 @@ use smithay_client_toolkit::{
     shm::{Shm, slot::SlotPool},
 };
 use wayland_client::{Connection, globals::registry_queue_init};
-use wayland_cursor::CursorTheme;
 
 use crate::state::{CursorState, LayerState, Rect, SCREEN_RECT, State};
 
@@ -235,7 +234,6 @@ fn init() -> mpsc::Sender<Event> {
         pool,
         output: None,
         pointer: None,
-        pointer_surface: None,
         serial: None,
         layers: HashMap::new(),
     };
@@ -308,27 +306,14 @@ fn init() -> mpsc::Sender<Event> {
                             }
                         }
                         Event::SetCursor(use_hand) => {
-                            let shm = state.shm.wl_shm().clone();
-                            let Ok(mut theme) = CursorTheme::load(&conn, shm, 24) else {
-                                continue;
-                            };
-
-                            let name = if use_hand { "pointer" } else { "left_ptr" };
-                            let Some(cursor) = theme.get_cursor(name) else {
-                                continue;
-                            };
-
-                            let cursor_surface = state
-                                .pointer_surface
-                                .get_or_insert(state.compositor_state.create_surface(&qh));
-
-                            // Attach None to clear the previous buffer
-                            cursor_surface.attach(None, 0, 0);
-                            cursor_surface.commit();
-
-                            // Attach the new buffer
-                            cursor_surface.attach(Some(&cursor[0]), 0, 0);
-                            cursor_surface.commit();
+                            if let Some(ref pointer) = state.pointer {
+                                let icon = if use_hand {
+                                    CursorIcon::Pointer
+                                } else {
+                                    CursorIcon::Default
+                                };
+                                pointer.set_cursor(&conn, icon).unwrap();
+                            }
                         }
                         Event::Dispose(id) => {
                             if let Some(layer) = state.layers.remove(&id) {
