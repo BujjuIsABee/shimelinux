@@ -174,7 +174,7 @@ class SettingsWindow(parent: Frame?, modal: Boolean) : JDialog(parent, modal) {
             )
         )
         title = localize("Settings")
-        minimumSize = Dimension(460, 380)
+        minimumSize = Dimension(460, 390)
         isResizable = !Platform.isTilingWindowManager
         layout = BorderLayout()
 
