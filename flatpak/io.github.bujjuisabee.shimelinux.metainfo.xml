@@ -46,6 +46,15 @@
         </screenshot>
     </screenshots>
     <releases>
+        <release version="1.5.3" date="2026-12-17">
+            <url type="details">https://github.com/BujjuIsABee/shimelinux/releases/tag/v1.5.3</url>
+            <description>
+                <p>Changelog:</p>
+                <ul>
+                    <li>Fixed a bug where the program would randomly crash from an error in the Wayland library.</li>
+                </ul>
+            </description>
+        </release>
         <release version="1.5.2" date="2026-12-16">
             <url type="details">https://github.com/BujjuIsABee/shimelinux/releases/tag/v1.5.2</url>
             <description>
