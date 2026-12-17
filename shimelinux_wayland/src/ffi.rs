@@ -234,6 +234,8 @@ fn init() -> mpsc::Sender<Event> {
         pool,
         output: None,
         pointer: None,
+        cursor_icon: CursorIcon::Default,
+        cursor_icon_changed: false,
         serial: None,
         layers: HashMap::new(),
     };
@@ -306,14 +308,12 @@ fn init() -> mpsc::Sender<Event> {
                             }
                         }
                         Event::SetCursor(use_hand) => {
-                            if let Some(ref pointer) = state.pointer {
-                                let icon = if use_hand {
-                                    CursorIcon::Pointer
-                                } else {
-                                    CursorIcon::Default
-                                };
-                                pointer.set_cursor(&conn, icon).unwrap();
-                            }
+                            state.cursor_icon = if use_hand {
+                                CursorIcon::Pointer
+                            } else {
+                                CursorIcon::Default
+                            };
+                            state.cursor_icon_changed = true;
                         }
                         Event::Dispose(id) => {
                             if let Some(layer) = state.layers.remove(&id) {

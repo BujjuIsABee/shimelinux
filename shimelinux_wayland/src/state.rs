@@ -35,8 +35,8 @@ use smithay_client_toolkit::{
     seat::{
         Capability, SeatHandler, SeatState,
         pointer::{
-            BTN_LEFT, BTN_RIGHT, PointerEvent, PointerEventKind, PointerHandler, ThemeSpec,
-            ThemedPointer,
+            BTN_LEFT, BTN_RIGHT, CursorIcon, PointerEvent, PointerEventKind, PointerHandler,
+            ThemeSpec, ThemedPointer,
         },
     },
     shell::{
@@ -89,6 +89,8 @@ pub struct State {
     pub pool: SlotPool,
     pub output: Option<WlOutput>,
     pub pointer: Option<ThemedPointer>,
+    pub cursor_icon: CursorIcon,
+    pub cursor_icon_changed: bool,
     pub serial: Option<u32>,
     pub layers: HashMap<i32, LayerState>,
 }
@@ -126,11 +128,18 @@ impl CompositorHandler for State {
 
     fn frame(
         &mut self,
-        _conn: &Connection,
+        conn: &Connection,
         qh: &QueueHandle<Self>,
         surface: &WlSurface,
         _time: u32,
     ) {
+        if self.cursor_icon_changed
+            && let Some(ref pointer) = self.pointer
+        {
+            let _ = pointer.set_cursor(conn, self.cursor_icon);
+            self.cursor_icon_changed = false;
+        }
+
         if let Some(layer) = self
             .layers
             .values_mut()
@@ -261,7 +270,7 @@ impl SeatHandler for State {
         capability: Capability,
     ) {
         if capability == Capability::Pointer && self.pointer.is_some() {
-            self.pointer.take();
+            self.pointer.take().unwrap().pointer().release();
         }
     }
 
