@@ -90,7 +90,7 @@ pub struct State {
     pub output: Option<WlOutput>,
     pub pointer: Option<ThemedPointer>,
     pub cursor_icon: CursorIcon,
-    pub cursor_icon_changed: bool,
+    pub set_cursor: bool,
     pub serial: Option<u32>,
     pub layers: HashMap<i32, LayerState>,
 }
@@ -133,11 +133,11 @@ impl CompositorHandler for State {
         surface: &WlSurface,
         _time: u32,
     ) {
-        if self.cursor_icon_changed
-            && let Some(ref pointer) = self.pointer
+        if self.set_cursor
+            && let Some(pointer) = self.pointer.as_mut()
         {
             let _ = pointer.set_cursor(conn, self.cursor_icon);
-            self.cursor_icon_changed = false;
+            self.set_cursor = false;
         }
 
         if let Some(layer) = self
@@ -298,6 +298,7 @@ impl PointerHandler for State {
                 match event.kind {
                     Enter { serial } => {
                         self.serial = Some(serial);
+                        self.set_cursor = true;
                     }
                     Leave { serial } => {
                         self.serial = Some(serial);

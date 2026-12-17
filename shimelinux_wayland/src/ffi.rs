@@ -235,7 +235,7 @@ fn init() -> mpsc::Sender<Event> {
         output: None,
         pointer: None,
         cursor_icon: CursorIcon::Default,
-        cursor_icon_changed: false,
+        set_cursor: false,
         serial: None,
         layers: HashMap::new(),
     };
@@ -313,7 +313,7 @@ fn init() -> mpsc::Sender<Event> {
                             } else {
                                 CursorIcon::Default
                             };
-                            state.cursor_icon_changed = true;
+                            state.set_cursor = true;
                         }
                         Event::Dispose(id) => {
                             if let Some(layer) = state.layers.remove(&id) {
